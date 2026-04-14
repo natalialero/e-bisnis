@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produk - Sambal Menyala</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  background:url('ayam.jpeg') no-repeat center/cover;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(90deg,#b30000,#ff1a1a);
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+
+/* NAV */
+nav{
+  background:rgba(255,0,0,0.9);
+  padding:10px;
+  text-align:center;
+}
+
+nav a{
+  color:white;
+  margin:0 15px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a.active{
+  border-bottom:3px solid yellow;
+}
+
+/* BADGE */
+.badge{
+  background:yellow;
+  color:black;
+  padding:2px 7px;
+  border-radius:50%;
+  font-size:12px;
+}
+
+/* WRAP */
+.wrap{padding:20px;}
+
+/* PRODUK */
+.products{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+}
+
+/* CARD */
+.card{
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  padding:15px;
+  border-radius:20px;
+  width:230px;
+  text-align:center;
+  color:white;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform: translateY(-10px) scale(1.05);
+}
+
+/* GAMBAR */
+.card img{
+  width:100%;
+  height:170px;
+  object-fit:contain;
+  background:white;
+  border-radius:12px;
+}
+
+/* QTY */
+.qty{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:10px;
+}
+
+.qty button{
+  width:35px;
+  height:35px;
+  border:none;
+  border-radius:50%;
+  background:red;
+  color:white;
+  cursor:pointer;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:10px;
+  background:red;
+  color:white;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* CART */
+.cart{
+  margin-top:30px;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  border-bottom:1px solid #ddd;
+  padding-bottom:5px;
+}
+
+/* BUTTON KERANJANG */
+.aksi{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.btn-minus{
+  background:orange;
+  color:white;
+  border:none;
+  border-radius:50%;
+  width:25px;
+  height:25px;
+  cursor:pointer;
+}
+
+.btn-hapus{
+  background:red;
+  color:white;
+  border:none;
+  border-radius:50%;
+  width:25px;
+  height:25px;
+  cursor:pointer;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:green;
+  color:white;
+  padding:10px;
+  border-radius:8px;
+  opacity:0;
+  transition:0.3s;
+}
+.toast.show{opacity:1;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🔥 Sambal Menyala 🔥</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="produk.html" class="active">Produk</a>
+<a href="#cart">Keranjang <span id="badge" class="badge">0</span></a>
+</nav>
+
+<div class="wrap">
+
+<h2 style="color:white;text-align:center;">🔥 Produk Terlaris 🔥</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="udang.jpeg">
+<h3>Udang</h3>
+<p>Rp25.000</p>
+<div class="qty">
+<button onclick="kurang('Udang')">-</button>
+<span id="qty-Udang">1</span>
+<button onclick="tambah('Udang')">+</button>
+</div>
+<button class="btn" onclick="addToCart('Udang',25000)">🛒 Masuk</button>
+</div>
+
+<div class="card">
+<img src="cumi.jpeg">
+<h3>Cumi</h3>
+<p>Rp25.000</p>
+<div class="qty">
+<button onclick="kurang('Cumi')">-</button>
+<span id="qty-Cumi">1</span>
+<button onclick="tambah('Cumi')">+</button>
+</div>
+<button class="btn" onclick="addToCart('Cumi',25000)">🛒 Masuk</button>
+</div>
+
+<div class="card">
+<img src="ayam.jpeg">
+<h3>Ayam</h3>
+<p>Rp25.000</p>
+<div class="qty">
+<button onclick="kurang('Ayam')">-</button>
+<span id="qty-Ayam">1</span>
+<button onclick="tambah('Ayam')">+</button>
+</div>
+<button class="btn" onclick="addToCart('Ayam',25000)">🛒 Masuk</button>
+</div>
+
+</div>
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h3>🛒 Keranjang</h3>
+<div id="cartList"></div>
+<p><b>Total: Rp <span id="total">0</span></b></p>
+<button class="btn" onclick="checkout()">Checkout WhatsApp</button>
+</div>
+
+</div>
+
+<div id="toast" class="toast">✔ Ditambahkan ke keranjang</div>
+
+<script>
+let cart=[];
+let qty={"Udang":1,"Cumi":1,"Ayam":1};
+
+function tambah(n){
+  qty[n]++;
+  document.getElementById("qty-"+n).innerText=qty[n];
+}
+
+function kurang(n){
+  if(qty[n]>1){
+    qty[n]--;
+    document.getElementById("qty-"+n).innerText=qty[n];
+  }
+}
+
+function addToCart(n,h){
+  let item=cart.find(i=>i.nama===n);
+
+  if(item){
+    item.jumlah+=qty[n];
+  } else {
+    cart.push({nama:n,harga:h,jumlah:qty[n]});
+  }
+
+  qty[n]=1;
+  document.getElementById("qty-"+n).innerText=1;
+
+  render();
+  updateBadge();
+
+  let t=document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+function render(){
+  let list=document.getElementById("cartList");
+  list.innerHTML="";
+  let total=0;
+
+  cart.forEach((c,i)=>{
+    let sub=c.harga*c.jumlah;
+    total+=sub;
+
+    list.innerHTML+=`
+    <div class="cart-item">
+
+      <div>
+        <b>${c.nama}</b> (${c.jumlah})
+      </div>
+
+      <div class="aksi">
+        Rp${sub}
+
+        ${c.jumlah>1 ? `<button class="btn-minus" onclick="kurangiItem(${i})">➖</button>`:""}
+
+        <button class="btn-hapus" onclick="hapus(${i})">❌</button>
+      </div>
+
+    </div>`;
+  });
+
+  document.getElementById("total").innerText=total;
+}
+
+function kurangiItem(i){
+  if(cart[i].jumlah>1){
+    cart[i].jumlah--;
+  }
+  render();
+  updateBadge();
+}
+
+function hapus(i){
+  cart.splice(i,1);
+  render();
+  updateBadge();
+}
+
+function updateBadge(){
+  let totalItem=cart.reduce((a,b)=>a+b.jumlah,0);
+  document.getElementById("badge").innerText=totalItem;
+}
+
+function checkout(){
+  if(cart.length===0){
+    alert("Keranjang kosong!");
+    return;
+  }
+
+  let msg="🔥 PESANAN SAMBAL 🔥\n\n";
+  let total=0;
+
+  cart.forEach(c=>{
+    let sub=c.harga*c.jumlah;
+    msg+=`${c.nama} (${c.jumlah}) - Rp${sub}\n`;
+    total+=sub;
+  });
+
+  msg+="\nTotal: Rp"+total;
+
+  window.open("https://wa.me/6282247543546?text="+encodeURIComponent(msg));
+}
+</script>
+
+<footer>
+<p style="text-align:center;color:white;">&copy; 2026 Sambal Menyala</p>
+</footer>
+
+</body>
+</html>

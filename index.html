@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - Sambal Menyala</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:url('ayam.jpeg') no-repeat center/cover;
+}
+
+/* overlay */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(90deg,#b30000,#ff1a1a);
+  color:white;
+  text-align:center;
+  padding:12px;
+}
+
+/* NAV */
+nav{
+  background:rgba(255,0,0,0.9);
+  padding:8px;
+  text-align:center;
+}
+
+nav a{
+  color:white;
+  margin:0 10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a.active{
+  border-bottom:2px solid yellow;
+}
+
+/* HERO (diperkecil & compact) */
+.hero{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:60vh;
+  text-align:center;
+  color:white;
+}
+
+.hero-box{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  padding:20px;
+  border-radius:15px;
+  max-width:400px;
+  animation:fadeUp 1s;
+}
+
+.hero h1{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+/* BUTTON */
+.btn{
+  background:linear-gradient(#ff0000,#cc0000);
+  color:white;
+  padding:10px 16px;
+  border:none;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 10px red;
+}
+
+/* SECTION */
+.section{
+  padding:15px;
+}
+
+/* GRID FITUR (lebih rapi & rapat) */
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  max-width:700px;
+  margin:auto;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(8px);
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  color:white;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 15px red;
+}
+
+.card h3{
+  font-size:16px;
+  margin-bottom:5px;
+}
+
+.card p{
+  font-size:13px;
+}
+
+/* ANIMASI */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* FOOTER */
+footer{
+  background:#b30000;
+  color:white;
+  text-align:center;
+  padding:8px;
+  font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero{height:50vh;}
+  .hero h1{font-size:22px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🔥 Sambal Menyala 🔥</h1>
+<p>Pedasnya Bikin Nagih!</p>
+</header>
+
+<nav>
+<a href="index.html" class="active">Home</a>
+<a href="produk.html">Produk</a>
+<a href="kontak.html">Kontak</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-box">
+<h1>Selamat Datang</h1>
+<p>Sambal kekinian dengan varian Udang, Cumi, dan Ayam 🔥</p>
+<a href="produk.html" class="btn">Lihat Produk</a>
+</div>
+</section>
+
+<!-- FITUR -->
+<section class="section">
+<h2 style="color:white;text-align:center;font-size:18px;">Kenapa Pilih Kami?</h2>
+
+<div class="features">
+
+<div class="card">
+<h3>🔥 Pedas Mantap</h3>
+<p>Rasa bikin nagih</p>
+</div>
+
+<div class="card">
+<h3>🍤 Varian Lengkap</h3>
+<p>Udang, Cumi, Ayam</p>
+</div>
+
+<div class="card">
+<h3>🚀 Praktis</h3>
+<p>Order via WhatsApp</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>&copy; 2026 Sambal Menyala</p>
+</footer>
+
+</body>
+</html>
